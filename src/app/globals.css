@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/typography.css";
+
+@theme inline {
+  --color-adsnap-orange: var(--color-adsnap-orange);
+  --color-adsnap-orange-hover: var(--color-adsnap-orange-hover);
+  --color-adsnap-black: var(--color-adsnap-black);
+  --color-adsnap-white: var(--color-adsnap-white);
+  --color-adsnap-warm-white: var(--color-adsnap-warm-white);
+  --color-adsnap-charcoal: var(--color-adsnap-charcoal);
+  --color-adsnap-light-grey: var(--color-adsnap-light-grey);
+
+  --color-dark-0: var(--color-dark-0);
+  --color-dark-1: var(--color-dark-1);
+  --color-dark-2: var(--color-dark-2);
+  --color-dark-3: var(--color-dark-3);
+  --color-dark-4: var(--color-dark-4);
+  --color-dark-warm: var(--color-dark-warm);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--surface-warm);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Enforce visible focus states for keyboard accessibility (SKILL.md B9) */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Never italicize anywhere in the interface (SKILL.md B1) */
+  em,
+  i {
+    font-style: normal;
+  }
+}
+
+/* Skip to content accessibility link (SKILL.md B10) */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 0.5rem;
+  background-color: var(--color-adsnap-black);
+  color: var(--color-adsnap-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 300ms var(--ease-base);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Reduced-motion support (SKILL.md B7) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

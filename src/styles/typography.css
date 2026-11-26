@@ -1,0 +1,188 @@
+/**
+ * ADSNAP PRODUCTIONS — Named Typography Styles (SKILL.md B1)
+ * Uses Geist (primary) and Geist Mono (code/numeric).
+ * Strictly no italic fonts, no ultra-bold (900) weights, strictly Tailwind scale steps.
+ */
+
+@layer components {
+  /* Headings — Semibold, balanced wrap */
+  .heading-1 {
+    font-size: 3.75rem; /* text-6xl: 60px */
+    line-height: 1;     /* 60px */
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    font-size: 3rem;    /* text-5xl: 48px */
+    line-height: 1;     /* 48px */
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .heading-3 {
+    font-size: 2.25rem; /* text-4xl: 36px */
+    line-height: 2.5rem;/* 40px */
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .heading-4 {
+    font-size: 1.875rem;/* text-3xl: 30px */
+    line-height: 2.25rem;/* 36px */
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .heading-5 {
+    font-size: 1.5rem;  /* text-2xl: 24px */
+    line-height: 2rem;  /* 32px */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .heading-6 {
+    font-size: 1.25rem; /* text-xl: 20px */
+    line-height: 1.75rem;/* 28px */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Titles — Medium */
+  .title-1 {
+    font-size: 1.25rem; /* text-xl: 20px */
+    line-height: 1.75rem;/* 28px */
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .title-2 {
+    font-size: 1.125rem;/* text-lg: 18px */
+    line-height: 1.75rem;/* 28px */
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .title-3 {
+    font-size: 1rem;    /* text-base: 16px */
+    line-height: 1.5rem;/* 24px */
+    font-weight: 500;
+  }
+
+  .title-4 {
+    font-size: 0.875rem;/* text-sm: 14px */
+    line-height: 1.25rem;/* 20px */
+    font-weight: 500;
+  }
+
+  .title-5 {
+    font-size: 0.75rem; /* text-xs: 12px */
+    line-height: 1rem;  /* 16px */
+    font-weight: 500;
+  }
+
+  /* Body — Pretty wrap */
+  .body-1 {
+    font-size: 1rem;    /* text-base: 16px */
+    line-height: 1.5rem;/* 24px */
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+
+  .body-2 {
+    font-size: 1rem;    /* text-base: 16px */
+    line-height: 1.5rem;/* 24px */
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .body-3 {
+    font-size: 1rem;    /* text-base: 16px */
+    line-height: 1.5rem;/* 24px */
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  .body-4 {
+    font-size: 0.875rem;/* text-sm: 14px */
+    line-height: 1.25rem;/* 20px */
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+
+  .body-5 {
+    font-size: 0.875rem;/* text-sm: 14px */
+    line-height: 1.25rem;/* 20px */
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .body-6 {
+    font-size: 0.875rem;/* text-sm: 14px */
+    line-height: 1.25rem;/* 20px */
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  /* Button Text Styles — Semibold */
+  .button-lg {
+    font-size: 1.125rem;/* text-lg: 18px */
+    line-height: 1.75rem;/* 28px */
+    font-weight: 600;
+  }
+
+  .button-md {
+    font-size: 1rem;    /* text-base: 16px */
+    line-height: 1.5rem;/* 24px */
+    font-weight: 600;
+  }
+
+  .button-sm {
+    font-size: 0.875rem;/* text-sm: 14px */
+    line-height: 1.25rem;/* 20px */
+    font-weight: 600;
+  }
+
+  .button-xsm {
+    font-size: 0.75rem; /* text-xs: 12px */
+    line-height: 1rem;  /* 16px */
+    font-weight: 600;
+  }
+
+  /* Captions */
+  .caption-1 {
+    font-size: 0.875rem;/* text-sm: 14px */
+    line-height: 1.25rem;/* 20px */
+    font-weight: 500;
+  }
+
+  .caption-2 {
+    font-size: 0.875rem;/* text-sm: 14px */
+    line-height: 1.25rem;/* 20px */
+    font-weight: 400;
+  }
+
+  .caption-3 {
+    font-size: 0.75rem; /* text-xs: 12px */
+    line-height: 1rem;  /* 16px */
+    font-weight: 600;
+  }
+
+  .caption-4 {
+    font-size: 0.75rem; /* text-xs: 12px */
+    line-height: 1rem;  /* 16px */
+    font-weight: 500;
+  }
+
+  .caption-5 {
+    font-size: 0.75rem; /* text-xs: 12px */
+    line-height: 1rem;  /* 16px */
+    font-weight: 400;
+  }
+}

@@ -1,0 +1,74 @@
+/**
+ * ADSNAP PRODUCTIONS — Centralized Design Tokens
+ * Combines ADSNAP Brand Identity with SKILL.md B2/B4/B7 specifications.
+ */
+
+:root {
+  /* Brand Palette */
+  --color-adsnap-orange: #F47736;
+  --color-adsnap-orange-hover: #E06626;
+  --color-adsnap-orange-subtle: rgba(244, 119, 54, 0.12);
+  --color-adsnap-black: #111111;
+  --color-adsnap-white: #FFFFFF;
+  --color-adsnap-warm-white: #FAF9F6;
+  --color-adsnap-charcoal: #292929;
+  --color-adsnap-light-grey: #F1F1EF;
+
+  /* Dark Surface Scale (SKILL.md B4) */
+  --color-dark-0: #000000;
+  --color-dark-1: #181818;
+  --color-dark-2: #1F1F1F;
+  --color-dark-3: #272727;
+  --color-dark-4: #313131;
+  --color-dark-warm: #131209;
+
+  /* Semantic Surfaces & Ink (Light Mode Default) */
+  --surface-primary: #FFFFFF;
+  --surface-warm: #FAF9F6;
+  --surface-secondary: #F1F1EF;
+  --surface-dark: #111111;
+  --surface-elevated: #FFFFFF;
+  --surface-glass: rgba(250, 249, 246, 0.82);
+  --surface-glass-dark: rgba(17, 17, 17, 0.84);
+
+  --ink-primary: #111111;
+  --ink-secondary: #292929;
+  --ink-muted: #5C5C59;
+  --ink-on-dark: #FFFFFF;
+  --ink-on-dark-muted: #9B9B9B;
+  --ink-on-orange: #FFFFFF;
+
+  --border-subtle: rgba(17, 17, 17, 0.1);
+  --border-strong: rgba(17, 17, 17, 0.22);
+  --border-on-dark: rgba(255, 255, 255, 0.14);
+
+  /* Spacing Scale (SKILL.md B2) */
+  --spacing-0: 0px;
+  --spacing-25: 2px;
+  --spacing-50: 4px;
+  --spacing-75: 8px;
+  --spacing-100: 12px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-700: 64px;
+  --spacing-800: 80px;
+  --spacing-900: 96px;
+
+  /* Motion System (SKILL.md B7) */
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 300ms;
+  --duration-base: 500ms;
+  --duration-reveal: 700ms;
+
+  /* Signature Orange Web Visual System */
+  --web-strand-color: #F47736;
+  --web-strand-opacity-light: 0.16;
+  --web-strand-opacity-dark: 0.22;
+
+  /* Focus Ring */
+  --focus-ring-color: #F47736;
+  --focus-ring-offset: 2px;
+}
