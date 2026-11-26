@@ -528,10 +528,10 @@ export function TeamSection() {
             >
               {/* Left Brand Message */}
               <div className="hidden md:block mb-14 lg:mb-20 mr-3 lg:mr-6 text-right shrink-0">
-                <p className="caption-2 font-semibold tracking-wider text-white">
+                <p className="text-lg lg:text-2xl font-semibold tracking-wide text-white">
                   {TEAM_SECTION_CONFIG.leftTaglineTop}
                 </p>
-                <p className="heading-6 lg:heading-5 font-semibold tracking-tight text-[#F47736]">
+                <p className="text-3xl lg:text-5xl font-semibold leading-none tracking-tight text-[#F47736]">
                   {TEAM_SECTION_CONFIG.leftTaglineBottom}
                 </p>
               </div>
@@ -545,30 +545,30 @@ export function TeamSection() {
 
               {/* Right Brand Message */}
               <div className="hidden md:block mb-14 lg:mb-20 ml-3 lg:ml-6 text-left shrink-0">
-                <p className="caption-2 font-semibold tracking-wider text-white">
+                <p className="text-lg lg:text-2xl font-semibold tracking-wide text-white">
                   {TEAM_SECTION_CONFIG.rightTaglineTop}
                 </p>
-                <p className="heading-5 lg:heading-4 font-semibold tracking-tight text-[#F47736]">
+                <p className="text-4xl lg:text-6xl font-semibold leading-none tracking-tight text-[#F47736]">
                   {TEAM_SECTION_CONFIG.rightTaglineBottom}
                 </p>
               </div>
             </div>
 
             {/* Mobile Brand Messaging */}
-            <div className="mt-4 flex items-center justify-center gap-6 text-center md:hidden">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-center md:hidden">
               <div>
-                <p className="caption-4 font-semibold text-white">
+                <p className="text-sm sm:text-base font-semibold tracking-wide text-white">
                   {TEAM_SECTION_CONFIG.leftTaglineTop}
                 </p>
-                <p className="title-3 font-semibold text-[#F47736]">
+                <p className="text-2xl sm:text-3xl font-semibold leading-none tracking-tight text-[#F47736]">
                   {TEAM_SECTION_CONFIG.leftTaglineBottom}
                 </p>
               </div>
               <div>
-                <p className="caption-4 font-semibold text-white">
+                <p className="text-sm sm:text-base font-semibold tracking-wide text-white">
                   {TEAM_SECTION_CONFIG.rightTaglineTop}
                 </p>
-                <p className="title-3 font-semibold text-[#F47736]">
+                <p className="text-2xl sm:text-3xl font-semibold leading-none tracking-tight text-[#F47736]">
                   {TEAM_SECTION_CONFIG.rightTaglineBottom}
                 </p>
               </div>

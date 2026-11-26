@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { MOTION_EASE } from "@/lib/motion/config";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PROJECTS } from "@/data/projects";
 import { cn } from "@/lib/utils/cn";
 import { GridTunnel3D } from "./GridTunnel3D";
 import { FloatingProjectDisplay } from "./FloatingProjectDisplay";
 
-const AUTO_ADVANCE_MS = 3000;
+const AUTO_ADVANCE_MS = 2000;
 
 /**
  * Lightweight CSS perspective grid fallback for mobile, reduced-motion, or non-WebGL devices.
@@ -141,7 +143,7 @@ export function CircularGallerySection() {
             <p className="caption-4 text-[#A0A0A0]">
               {isPaused
                 ? "Paused on hover · Click to open project"
-                : "Auto-advancing every 3s · Hover project to pause"}
+                : "Auto-advancing every 2s · Hover project to pause"}
             </p>
           </div>
 
@@ -166,25 +168,43 @@ export function CircularGallerySection() {
         />
       </div>
 
-      {/* Bottom Project Navigation Pill */}
-      <div className="relative z-20 flex items-center justify-center px-4">
-        <div className="inline-flex items-center gap-4 rounded-full border border-[#F47736]/40 bg-[#111111]/85 px-3 py-2 backdrop-blur-md">
+      {/* Bottom Project Navigation & Connected Progress Timeline */}
+      <div className="relative z-20 w-full max-w-2xl px-4">
+        <div className="flex items-center gap-4 rounded-full border border-[#F47736]/35 bg-[#111111]/85 px-4 py-2.5 backdrop-blur-md">
           <button
             type="button"
             onClick={() => goToProject(activeIndex - 1)}
             aria-label="Previous project"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-300 hover:border-[#F47736] hover:text-[#F47736] cursor-pointer"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-300 hover:border-[#F47736] hover:text-[#F47736] cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
 
+          {/* Connected Progress Timeline */}
           <div
-            className="flex items-center gap-2"
+            className="relative flex flex-1 items-center justify-between"
             role="tablist"
             aria-label="Projects"
           >
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/20"
+            />
+            <motion.div
+              aria-hidden="true"
+              className="absolute left-0 top-1/2 h-0.5 -translate-y-1/2 bg-[#F47736]"
+              animate={{
+                width: `${total > 1 ? (activeIndex / (total - 1)) * 100 : 0}%`,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.45,
+                ease: MOTION_EASE,
+              }}
+            />
+
             {PROJECTS.map((proj, idx) => {
               const isActive = idx === activeIndex;
+              const isCompleted = idx < activeIndex;
               return (
                 <button
                   key={proj.id}
@@ -193,18 +213,24 @@ export function CircularGallerySection() {
                   aria-selected={isActive}
                   aria-label={`Project ${idx + 1}: ${proj.title}`}
                   onClick={() => goToProject(idx)}
-                  className={cn(
-                    "h-2 rounded-full transition-[width,background-color] duration-300 cursor-pointer",
-                    isActive
-                      ? "w-5 bg-[#F47736]"
-                      : "w-2 bg-white/50 hover:bg-white/80"
-                  )}
-                />
+                  className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full cursor-pointer"
+                >
+                  <span
+                    className={cn(
+                      "block rounded-full transition-[width,height,background-color,box-shadow,border-color] duration-300",
+                      isActive
+                        ? "h-4 w-4 border-2 border-[#F47736] bg-[#111111] shadow-[0_0_16px_rgba(244,119,54,0.9)]"
+                        : isCompleted
+                          ? "h-2.5 w-2.5 border border-[#F47736] bg-[#F47736]"
+                          : "h-2.5 w-2.5 border border-white/60 bg-[#111111] hover:border-[#F47736]"
+                    )}
+                  />
+                </button>
               );
             })}
           </div>
 
-          <span className="caption-4 font-mono text-[#A0A0A0] px-1">
+          <span className="hidden sm:inline caption-4 shrink-0 font-mono text-[#A0A0A0] px-1">
             {String(activeIndex + 1).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </span>
@@ -213,7 +239,7 @@ export function CircularGallerySection() {
             type="button"
             onClick={() => goToProject(activeIndex + 1)}
             aria-label="Next project"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-300 hover:border-[#F47736] hover:text-[#F47736] cursor-pointer"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-300 hover:border-[#F47736] hover:text-[#F47736] cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>

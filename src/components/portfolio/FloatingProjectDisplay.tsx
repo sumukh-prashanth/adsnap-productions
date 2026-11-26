@@ -145,7 +145,12 @@ export function FloatingProjectDisplay({
             >
               {/* Left Info Column */}
               <div className="md:col-span-6 flex flex-col justify-between gap-6 p-6 sm:p-8 lg:p-10">
-                <div className="space-y-3">
+                <motion.div
+                  initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.1, ease: MOTION_EASE }}
+                  className="space-y-3"
+                >
                   <span className="caption-3 inline-block font-mono tracking-wider text-[#F47736] uppercase">
                     {project.category}
                   </span>
@@ -155,9 +160,13 @@ export function FloatingProjectDisplay({
                   <p className="body-6 max-w-sm text-[#A0A0A0] [text-wrap:pretty]">
                     {project.summary}
                   </p>
-                </div>
+                </motion.div>
 
-                <div>
+                <motion.div
+                  initial={reducedMotion ? undefined : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.18, ease: MOTION_EASE }}
+                >
                   <span className="button-sm inline-flex items-center gap-2 rounded-full border border-[#F47736]/75 bg-transparent px-4 py-2 text-white transition-colors duration-300 group-hover:bg-[#F47736]">
                     View Project
                     <ArrowUpRight
@@ -165,13 +174,18 @@ export function FloatingProjectDisplay({
                       aria-hidden="true"
                     />
                   </span>
-                </div>
+                </motion.div>
               </div>
 
               {/* Right Visual Column */}
-              <div className="md:col-span-6 relative min-h-[220px] sm:min-h-[280px] md:min-h-[340px] border-t border-white/10 md:border-t-0 md:border-l bg-[#080706]/80">
+              <motion.div
+                initial={reducedMotion ? undefined : { opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.45, delay: 0.12, ease: MOTION_EASE }}
+                className="md:col-span-6 relative min-h-[220px] sm:min-h-[280px] md:min-h-[340px] border-t border-white/10 md:border-t-0 md:border-l bg-[#080706]/80"
+              >
                 <MediumVisual project={project} />
-              </div>
+              </motion.div>
             </Link>
           </motion.div>
         </AnimatePresence>

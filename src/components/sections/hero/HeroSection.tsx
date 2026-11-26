@@ -382,7 +382,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: 2K Upscaled ADSNAP Hero Video (Native Quality, Seamless Blend) */}
+          {/* Right Column: 2K Upscaled ADSNAP Hero Video (Seamless Edge Blend) */}
           <div className="lg:col-span-5 relative flex items-center justify-center">
             <div
               ref={characterWrapRef}
@@ -390,7 +390,7 @@ export function HeroSection() {
             >
               <div
                 ref={characterFloatRef}
-                className="relative mx-auto w-full flex items-center justify-center overflow-hidden rounded-2xl will-change-transform"
+                className="relative mx-auto w-full flex items-center justify-center will-change-transform"
               >
                 {reducedMotion ? (
                   <Image
@@ -412,9 +412,11 @@ export function HeroSection() {
                     className="h-auto w-full object-contain mix-blend-lighten select-none"
                     style={{
                       maskImage:
-                        "radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%)",
+                        "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%), radial-gradient(ellipse 88% 88% at 50% 50%, #000 62%, transparent 100%)",
                       WebkitMaskImage:
-                        "radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%)",
+                        "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%), radial-gradient(ellipse 88% 88% at 50% 50%, #000 62%, transparent 100%)",
+                      maskComposite: "intersect",
+                      WebkitMaskComposite: "source-in",
                     }}
                   />
                 )}
