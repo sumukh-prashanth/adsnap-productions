@@ -33,13 +33,19 @@ const WEDGE_SHAPES: WedgeShape[] = [
     borderPath:
       "M 14 16 L 186 8 Q 194 8 194 16 L 184 376 Q 184 384 176 382 L 34 350 Q 26 348 24 340 L 8 24 Q 7 16 14 16 Z",
   },
-  // 03 — Inner right: tall wedge with angled bottom point
+  // 03 — Center: balanced wedge with pointed bottom
   {
-    clipPath: "polygon(4% 2%, 96% 5%, 84% 86%, 55% 98%, 9% 92%)",
+    clipPath: "polygon(4% 2%, 96% 2%, 90% 90%, 50% 98%, 10% 90%)",
     borderPath:
-      "M 15 8 L 184 21 Q 192 22 191 30 L 169 337 Q 168 345 161 350 L 116 387 Q 110 392 102 390 L 24 370 Q 17 368 17 360 L 8 16 Q 8 8 15 8 Z",
+      "M 15 8 L 185 8 Q 192 8 191 16 L 180 352 Q 180 360 172 363 L 106 390 Q 100 392 94 390 L 28 363 Q 20 360 20 352 L 8 16 Q 8 8 15 8 Z",
   },
-  // 04 — Outer right: tapers inward toward mascot
+  // 04 — Inner right: subtle inward taper
+  {
+    clipPath: "polygon(3% 2%, 96% 4%, 86% 87%, 8% 96%)",
+    borderPath:
+      "M 14 8 L 186 16 Q 193 16 192 24 L 176 340 Q 174 348 166 350 L 24 382 Q 16 384 16 376 L 6 16 Q 6 8 14 8 Z",
+  },
+  // 05 — Outer right: tapers inward toward mascot
   {
     clipPath: "polygon(3% 3%, 96% 8%, 80% 76%, 6% 90%)",
     borderPath:
@@ -239,8 +245,9 @@ export function TeamCard({
             "relative z-10 space-y-1.5 pb-2 md:pb-24 lg:pb-28",
             cardIndex === 0 && "md:pl-7 lg:pl-8 md:pr-2",
             cardIndex === 1 && "md:pl-5 md:pr-2",
-            cardIndex === 2 && "md:pl-3 md:pr-4",
-            cardIndex === 3 && "md:pl-2 md:pr-7 lg:pr-8"
+            cardIndex === 2 && "md:px-4",
+            cardIndex === 3 && "md:pl-2 md:pr-5",
+            cardIndex === 4 && "md:pl-2 md:pr-7 lg:pr-8"
           )}
         >
           <h3

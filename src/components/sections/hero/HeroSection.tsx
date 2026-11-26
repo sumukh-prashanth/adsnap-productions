@@ -47,7 +47,11 @@ export function HeroSection() {
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const labelRef = useRef<HTMLDivElement | null>(null);
+  const labelLineRef = useRef<HTMLSpanElement | null>(null);
+  const labelDotRef = useRef<HTMLSpanElement | null>(null);
+  const labelTextRef = useRef<HTMLSpanElement | null>(null);
   const headlineRef = useRef<HTMLHeadingElement | null>(null);
+  const beyondRef = useRef<HTMLSpanElement | null>(null);
   const copyRef = useRef<HTMLParagraphElement | null>(null);
   const ctaRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
@@ -68,27 +72,74 @@ export function HeroSection() {
 
     const runReveal = () => {
       const ctx = gsap.context(() => {
+        const headlineLines = headlineRef.current
+          ? Array.from(
+              headlineRef.current.querySelectorAll<HTMLElement>(".hero-line")
+            )
+          : [];
+
         if (reducedMotion) {
-          gsap.set([...targets, characterWrapRef.current], {
-            opacity: 1,
-            y: 0,
-            x: 0,
-          });
+          gsap.set(
+            [
+              ...targets,
+              ...headlineLines,
+              labelLineRef.current,
+              labelDotRef.current,
+              labelTextRef.current,
+              characterWrapRef.current,
+            ],
+            {
+              opacity: 1,
+              y: 0,
+              yPercent: 0,
+              x: 0,
+              scale: 1,
+              scaleX: 1,
+            }
+          );
           return;
         }
 
         const tl = gsap.timeline({ defaults: { force3D: true } });
 
+        // Ensure parent headline container is visible so masked line reveals show cleanly
+        gsap.set(headlineRef.current, { opacity: 1 });
+        gsap.set(labelRef.current, { opacity: 1 });
+
         tl.fromTo(
-          labelRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }
+          labelLineRef.current,
+          { scaleX: 0, opacity: 0 },
+          {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.45,
+            ease: "power3.out",
+            transformOrigin: "left center",
+          }
         )
           .fromTo(
-            headlineRef.current,
-            { opacity: 0, y: 24 },
-            { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
-            "-=0.35"
+            labelDotRef.current,
+            { scale: 0, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" },
+            "-=0.25"
+          )
+          .fromTo(
+            labelTextRef.current,
+            { opacity: 0, x: -12 },
+            { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+            "-=0.25"
+          )
+          .fromTo(
+            headlineLines,
+            { yPercent: 110, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.11,
+              ease: "power4.out",
+            },
+            "-=0.3"
           )
           .fromTo(
             copyRef.current,
@@ -114,6 +165,28 @@ export function HeroSection() {
             { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
             "-=0.5"
           );
+
+        // Subtle ambient orange pulse on eyebrow dot and "beyond" highlight
+        if (labelDotRef.current) {
+          gsap.to(labelDotRef.current, {
+            scale: 1.35,
+            opacity: 0.7,
+            duration: 1.8,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+          });
+        }
+
+        if (beyondRef.current) {
+          gsap.to(beyondRef.current, {
+            textShadow: "0 0 28px rgba(244, 119, 54, 0.55)",
+            duration: 2.2,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+          });
+        }
 
         // Gentle continuous ambient float on character
         if (characterFloatRef.current) {
@@ -244,26 +317,45 @@ export function HeroSection() {
           {/* Left Column: Agency Label, Headline, Copy, CTAs */}
           <div className="lg:col-span-7 max-w-[680px] space-y-6">
             <div ref={labelRef} className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-white/30" />
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#F47736]" />
-              <Text
-                variant="caption-3"
-                as="span"
-                className="font-mono tracking-wider text-[#A0A0A0]"
-              >
-                CREATIVE TECHNOLOGY &amp; DIGITAL EXPERIENCES
-              </Text>
+              <span
+                ref={labelLineRef}
+                aria-hidden="true"
+                className="h-px w-8 bg-white/30"
+              />
+              <span
+                ref={labelDotRef}
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#F47736]"
+              />
+              <span ref={labelTextRef} className="inline-block">
+                <Text
+                  variant="caption-3"
+                  as="span"
+                  className="font-mono tracking-wider text-[#A0A0A0]"
+                >
+                  CREATIVE TECHNOLOGY &amp; DIGITAL EXPERIENCES
+                </Text>
+              </span>
             </div>
 
             <h1
               ref={headlineRef}
-              className="text-4xl font-semibold leading-none tracking-tight text-white sm:text-5xl lg:text-6xl [text-wrap:balance]"
+              className="text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl [text-wrap:balance]"
             >
-              Building digital
-              <br />
-              experiences <span className="text-[#F47736]">beyond</span>
-              <br />
-              the ordinary.
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-line block">Building digital</span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-line block">
+                  experiences{" "}
+                  <span ref={beyondRef} className="text-[#F47736]">
+                    beyond
+                  </span>
+                </span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-line block">the ordinary.</span>
+              </span>
             </h1>
 
             <p

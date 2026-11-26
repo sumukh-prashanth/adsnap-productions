@@ -14,8 +14,8 @@ interface TeamMascotProps {
   className?: string;
 }
 
-const HEAD_TRACK_X = [-5, -2, 2, 5] as const;
-const HEAD_TRACK_ROTATE = [-4.5, -1.8, 1.8, 4.5] as const;
+const HEAD_TRACK_X = [-6, -3, 0, 3, 6] as const;
+const HEAD_TRACK_ROTATE = [-5, -2.5, 0, 2.5, 5] as const;
 
 /**
  * Central ADSNAP Character Mascot sitting on a black beanbag.

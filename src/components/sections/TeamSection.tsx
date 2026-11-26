@@ -14,13 +14,15 @@ import {
 } from "@/components/team";
 
 const DESKTOP_FAN: FanGeometry[] = [
-  { rotateZ: -4, rotateY: 12, translateY: 16 },
-  { rotateZ: -1.5, rotateY: 5, translateY: 2 },
-  { rotateZ: 1.5, rotateY: -5, translateY: 2 },
-  { rotateZ: 4, rotateY: -12, translateY: 16 },
+  { rotateZ: -5, rotateY: 14, translateY: 24 },
+  { rotateZ: -2.2, rotateY: 7, translateY: 6 },
+  { rotateZ: 0, rotateY: 0, translateY: -4 },
+  { rotateZ: 2.2, rotateY: -7, translateY: 6 },
+  { rotateZ: 5, rotateY: -14, translateY: 24 },
 ];
 
 const MOBILE_FAN: FanGeometry[] = [
+  { rotateZ: 0, rotateY: 0, translateY: 0 },
   { rotateZ: 0, rotateY: 0, translateY: 0 },
   { rotateZ: 0, rotateY: 0, translateY: 0 },
   { rotateZ: 0, rotateY: 0, translateY: 0 },
@@ -446,8 +448,8 @@ export function TeamSection() {
             className="relative flex flex-col items-center"
             style={{ perspective: "1200px" }}
           >
-            {/* Desktop/Tablet 4 Large Fan Cards */}
-            <div className="hidden md:grid md:grid-cols-4 md:gap-2 lg:gap-2.5 w-full max-w-[760px] relative z-20">
+            {/* Desktop/Tablet 5 Large Fan Cards */}
+            <div className="hidden md:grid md:grid-cols-5 md:gap-2 lg:gap-2.5 w-full max-w-[920px] relative z-20">
               {TEAM_PROFILES.map((member, idx) => {
                 const isActive = activeId === member.id;
                 const isLocked = lockedId === member.id;
@@ -484,26 +486,37 @@ export function TeamSection() {
               })}
             </div>
 
-            {/* Mobile 2x2 Tap-Friendly Cards (< md) */}
+            {/* Mobile Tap-Friendly Cards (< md) */}
             <div className="grid grid-cols-2 gap-3.5 w-full md:hidden relative z-20">
               {TEAM_PROFILES.map((member, idx) => {
                 const isActive = activeId === member.id;
                 const isLocked = lockedId === member.id;
                 const isDimmed = Boolean(activeId) && !isActive;
+                const isLastOdd =
+                  TEAM_PROFILES.length % 2 === 1 &&
+                  idx === TEAM_PROFILES.length - 1;
 
                 return (
-                  <TeamCard
+                  <div
                     key={member.id}
-                    member={member}
-                    cardIndex={idx}
-                    fan={MOBILE_FAN[idx]}
-                    isActive={isActive}
-                    isLocked={isLocked}
-                    isDimmed={isDimmed}
-                    onHoverStart={() => {}}
-                    onHoverEnd={() => {}}
-                    onSelect={() => handleCardSelect(member.id)}
-                  />
+                    className={
+                      isLastOdd
+                        ? "col-span-2 mx-auto w-[calc(50%-0.4375rem)]"
+                        : undefined
+                    }
+                  >
+                    <TeamCard
+                      member={member}
+                      cardIndex={idx}
+                      fan={MOBILE_FAN[idx]}
+                      isActive={isActive}
+                      isLocked={isLocked}
+                      isDimmed={isDimmed}
+                      onHoverStart={() => {}}
+                      onHoverEnd={() => {}}
+                      onSelect={() => handleCardSelect(member.id)}
+                    />
+                  </div>
                 );
               })}
             </div>
