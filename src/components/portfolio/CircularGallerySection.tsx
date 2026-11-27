@@ -137,7 +137,7 @@ export function CircularGallerySection() {
                 )}
               />
               <span className="caption-4 font-mono text-white/90">
-                360° PORTFOLIO GALLERY
+                360° GALLERY
               </span>
             </div>
             <p className="caption-4 text-[#A0A0A0]">

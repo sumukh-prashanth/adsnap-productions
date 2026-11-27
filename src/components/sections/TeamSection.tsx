@@ -65,6 +65,8 @@ export function TeamSection() {
   const nameRefs = useRef<Record<string, HTMLHeadingElement | null>>({});
   const panelRef = useRef<HTMLElement | null>(null);
   const mascotWrapRef = useRef<HTMLDivElement | null>(null);
+  const leftTaglineRef = useRef<HTMLDivElement | null>(null);
+  const rightTaglineRef = useRef<HTMLDivElement | null>(null);
 
   const [connectorPath, setConnectorPath] = useState<{
     id: string;
@@ -175,9 +177,11 @@ export function TeamSection() {
             headingRef.current,
             supportRef.current,
             mascotWrapRef.current,
+            leftTaglineRef.current,
+            rightTaglineRef.current,
             ...cards,
           ],
-          { opacity: 1, y: 0, scale: 1, rotateY: 0 }
+          { opacity: 1, x: 0, y: 0, scale: 1, rotateY: 0 }
         );
         return;
       }
@@ -240,6 +244,30 @@ export function TeamSection() {
             clearProps: "transform",
           },
           "-=0.35"
+        )
+        .fromTo(
+          leftTaglineRef.current,
+          { opacity: 0, x: -32 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform",
+          },
+          "-=0.5"
+        )
+        .fromTo(
+          rightTaglineRef.current,
+          { opacity: 0, x: 32 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform",
+          },
+          "-=0.55"
         );
     }, sectionRef);
 
@@ -527,48 +555,93 @@ export function TeamSection() {
               className="relative z-30 mt-6 md:-mt-14 lg:-mt-20 flex w-full items-end justify-center pointer-events-none"
             >
               {/* Left Brand Message */}
-              <div className="hidden md:block mb-14 lg:mb-20 mr-3 lg:mr-6 text-right shrink-0">
-                <p className="text-lg lg:text-2xl font-semibold tracking-wide text-white">
+              <div
+                ref={leftTaglineRef}
+                className="hidden md:block mb-12 lg:mb-16 mr-2 lg:mr-3 xl:mr-5 text-right min-w-0"
+              >
+                <p className="font-mono text-xs lg:text-sm font-medium tracking-[0.18em] text-white/90">
                   {TEAM_SECTION_CONFIG.leftTaglineTop}
                 </p>
-                <p className="text-3xl lg:text-5xl font-semibold leading-none tracking-tight text-[#F47736]">
+                <motion.p
+                  animate={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          y: [0, -4, 0],
+                          textShadow: [
+                            "0 0 12px rgba(244,119,54,0.2)",
+                            "0 0 28px rgba(244,119,54,0.55)",
+                            "0 0 12px rgba(244,119,54,0.2)",
+                          ],
+                        }
+                  }
+                  transition={{
+                    duration: 3.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="mt-1 font-[family-name:var(--font-display)] text-xl lg:text-2xl xl:text-3xl font-bold leading-tight tracking-tight text-[#F47736]"
+                >
                   {TEAM_SECTION_CONFIG.leftTaglineBottom}
-                </p>
+                </motion.p>
               </div>
 
               {/* Large Central Mascot */}
               <TeamMascot
                 activeCardIndex={activeIndex >= 0 ? activeIndex : null}
                 assetSrc={TEAM_SECTION_CONFIG.mascotAssetPath}
-                className="w-[300px] sm:w-[360px] md:w-[430px] lg:w-[480px] xl:w-[510px]"
+                className="shrink-0 w-[280px] sm:w-[340px] md:w-[360px] lg:w-[400px] xl:w-[460px]"
               />
 
               {/* Right Brand Message */}
-              <div className="hidden md:block mb-14 lg:mb-20 ml-3 lg:ml-6 text-left shrink-0">
-                <p className="text-lg lg:text-2xl font-semibold tracking-wide text-white">
+              <div
+                ref={rightTaglineRef}
+                className="hidden md:block mb-12 lg:mb-16 ml-2 lg:ml-3 xl:ml-5 text-left min-w-0"
+              >
+                <p className="font-mono text-xs lg:text-sm font-medium tracking-[0.18em] text-white/90">
                   {TEAM_SECTION_CONFIG.rightTaglineTop}
                 </p>
-                <p className="text-4xl lg:text-6xl font-semibold leading-none tracking-tight text-[#F47736]">
+                <motion.p
+                  animate={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          y: [0, -4, 0],
+                          textShadow: [
+                            "0 0 12px rgba(244,119,54,0.2)",
+                            "0 0 32px rgba(244,119,54,0.65)",
+                            "0 0 12px rgba(244,119,54,0.2)",
+                          ],
+                        }
+                  }
+                  transition={{
+                    duration: 3.6,
+                    delay: 0.9,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="mt-1 font-[family-name:var(--font-display)] text-2xl lg:text-3xl xl:text-4xl font-bold leading-tight tracking-tight text-[#F47736]"
+                >
                   {TEAM_SECTION_CONFIG.rightTaglineBottom}
-                </p>
+                </motion.p>
               </div>
             </div>
 
             {/* Mobile Brand Messaging */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-center md:hidden">
               <div>
-                <p className="text-sm sm:text-base font-semibold tracking-wide text-white">
+                <p className="font-mono text-xs font-medium tracking-[0.2em] text-white/90">
                   {TEAM_SECTION_CONFIG.leftTaglineTop}
                 </p>
-                <p className="text-2xl sm:text-3xl font-semibold leading-none tracking-tight text-[#F47736]">
+                <p className="mt-0.5 font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold leading-none tracking-tight text-[#F47736]">
                   {TEAM_SECTION_CONFIG.leftTaglineBottom}
                 </p>
               </div>
               <div>
-                <p className="text-sm sm:text-base font-semibold tracking-wide text-white">
+                <p className="font-mono text-xs font-medium tracking-[0.2em] text-white/90">
                   {TEAM_SECTION_CONFIG.rightTaglineTop}
                 </p>
-                <p className="text-2xl sm:text-3xl font-semibold leading-none tracking-tight text-[#F47736]">
+                <p className="mt-0.5 font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold leading-none tracking-tight text-[#F47736]">
                   {TEAM_SECTION_CONFIG.rightTaglineBottom}
                 </p>
               </div>
