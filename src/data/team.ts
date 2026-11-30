@@ -105,7 +105,7 @@ export const TEAM_PROFILES: TeamMemberProfile[] = [
     skills: undefined,
     portraitDefault: null,
     portraitActive: null,
-    portrait: null,
+    portrait: "/images/team/jeevan.png",
     github: null,
     linkedin: null,
     instagram: null,
