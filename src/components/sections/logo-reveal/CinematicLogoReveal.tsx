@@ -100,6 +100,19 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
     });
   };
 
+  const attemptPlay = (video: HTMLVideoElement) => {
+    video.defaultMuted = true;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err: unknown) => {
+        // Ignore AbortError from rapid mount/seek; only exit on hard playback block
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        handleExit();
+      });
+    }
+  };
+
   useEffect(() => {
     if (!isVisible || !stageRef.current) return;
     isExitingRef.current = false;
@@ -122,17 +135,29 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
       }
     }, stageRef);
 
-    if (!reducedMotion && videoRef.current) {
-      videoRef.current.currentTime = 0;
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          handleExit();
-        });
+    let safetyTimer: number | undefined;
+    const video = videoRef.current;
+
+    if (!reducedMotion && video) {
+      video.defaultMuted = true;
+      video.muted = true;
+
+      if (replayNonce > 0 && video.readyState >= 1) {
+        video.currentTime = 0;
       }
+
+      if (video.readyState >= 2) {
+        attemptPlay(video);
+      }
+
+      // Safety watchdog so a stalled network never traps the user on the overlay
+      safetyTimer = window.setTimeout(() => {
+        handleExit();
+      }, 15000);
     }
 
     return () => {
+      if (safetyTimer !== undefined) window.clearTimeout(safetyTimer);
       ctx.revert();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -166,6 +191,7 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
           muted
           playsInline
           preload="auto"
+          onCanPlay={(e) => attemptPlay(e.currentTarget)}
           onEnded={handleExit}
           onError={handleExit}
           className="h-full w-full object-contain select-none"
