@@ -208,7 +208,7 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
           }}
           onEnded={handleExit}
           onError={handleExit}
-          className="h-full w-full object-contain select-none"
+          className="h-full w-full object-cover select-none"
         />
       )}
 

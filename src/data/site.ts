@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   name: "ADSNAP PRODUCTIONS",
   shortName: "ADSNAP",
   tagline: "Creative technology, design, and marketing built for modern brands.",
-  url: "https://adsnap.productions",
+  url: "https://www.adsnapproductions.in",
   logoPath: "/images/brand/adsnap-logo.png",
   heroReferencePath: "/images/brand/adsnap-hero-character.png",
   heroVideoPath: "/videos/adsnap-hero-2k.mp4",
