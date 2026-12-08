@@ -47,6 +47,8 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const isExitingRef = useRef(false);
+  const hasStartedPlayingRef = useRef(false);
+  const stallTimerRef = useRef<number | undefined>(undefined);
 
   const alreadyPlayed =
     isClient &&
@@ -116,6 +118,7 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
   useEffect(() => {
     if (!isVisible || !stageRef.current) return;
     isExitingRef.current = false;
+    hasStartedPlayingRef.current = false;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -135,7 +138,6 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
       }
     }, stageRef);
 
-    let safetyTimer: number | undefined;
     const video = videoRef.current;
 
     if (!reducedMotion && video) {
@@ -150,14 +152,19 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
         attemptPlay(video);
       }
 
-      // Safety watchdog so a stalled network never traps the user on the overlay
-      safetyTimer = window.setTimeout(() => {
-        handleExit();
-      }, 15000);
+      // If video fails to start playing within 5s, exit smoothly instead of hanging on black
+      stallTimerRef.current = window.setTimeout(() => {
+        if (!hasStartedPlayingRef.current) {
+          handleExit();
+        }
+      }, 5000);
     }
 
     return () => {
-      if (safetyTimer !== undefined) window.clearTimeout(safetyTimer);
+      if (stallTimerRef.current !== undefined) {
+        window.clearTimeout(stallTimerRef.current);
+        stallTimerRef.current = undefined;
+      }
       ctx.revert();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -192,6 +199,13 @@ export function CinematicLogoReveal({ onComplete }: LogoRevealProps) {
           playsInline
           preload="auto"
           onCanPlay={(e) => attemptPlay(e.currentTarget)}
+          onPlaying={() => {
+            hasStartedPlayingRef.current = true;
+            if (stallTimerRef.current !== undefined) {
+              window.clearTimeout(stallTimerRef.current);
+              stallTimerRef.current = undefined;
+            }
+          }}
           onEnded={handleExit}
           onError={handleExit}
           className="h-full w-full object-contain select-none"
